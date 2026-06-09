@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Integration Calculator</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    border:1px solid #ccc;
+}
+</style>
+</head>
+<body>
+
+<h1>Integration Calculator</h1>
+
+<p>Calculate the area under the curve for:</p>
+
+<h3>f(x) = ax² + bx + c</h3>
+
+<label>a</label>
+<input type="number" id="a" value="1">
+
+<label>b</label>
+<input type="number" id="b" value="0">
+
+<label>c</label>
+<input type="number" id="c" value="0">
+
+<label>Lower Limit</label>
+<input type="number" id="lower" value="0">
+
+<label>Upper Limit</label>
+<input type="number" id="upper" value="1">
+
+<button onclick="calculateIntegral()">Calculate Area</button>
+
+<div class="result" id="output">
+Result will appear here.
+</div>
+
+<script>
+
+function F(x,a,b,c){
+    return (a*Math.pow(x,3)/3) +
+           (b*Math.pow(x,2)/2) +
+           (c*x);
+}
+
+function calculateIntegral(){
+
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let c = parseFloat(document.getElementById("c").value);
+
+    let lower = parseFloat(document.getElementById("lower").value);
+    let upper = parseFloat(document.getElementById("upper").value);
+
+    let area =
+        F(upper,a,b,c) -
+        F(lower,a,b,c);
+
+    document.getElementById("output").innerHTML =
+    `
+    <h3>Answer</h3>
+    Function: ${a}x² + ${b}x + ${c}<br>
+    Lower Limit: ${lower}<br>
+    Upper Limit: ${upper}<br><br>
+    Area = ${area.toFixed(4)}
+    `;
+}
+
+</script>
+
+</body>
+</html>
